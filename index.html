@@ -45,7 +45,8 @@ footer a{color:inherit}
 <p><strong>运营主体</strong>：页探个人开发者（独立开发者）<br>
 <strong>联系邮箱</strong>：<a href="mailto:527898116@qq.com">527898116@qq.com</a><br>
 <strong>生效日期</strong>：2026-12-23<br>
-<strong>政策版本</strong>：v0.2.0</p>
+<strong>政策版本</strong>：v0.2.0<br>
+<strong>公开地址</strong>：<a href="https://ghostad.github.io/yetan-privacy/" rel="nofollow">https://ghostad.github.io/yetan-privacy/</a></p>
 <p>本政策适用于页探 Chrome / Edge 浏览器扩展。</p>
 <h2>概述</h2>
 <p>页探是一个本地优先的浏览器扩展，由个人开发者提供，没有自建后端服务器。扩展在你的浏览器本地处理体检结果、页面内容和 API 配置；只有你主动发起 AI 分析时，才会把必要的页面摘要发送给你自己配置的 AI 服务商。我们不会通过自建服务器收集、出售或共享你的个人数据，也不会将数据用于广告或信用评估。</p>
@@ -106,7 +107,7 @@ footer a{color:inherit}
 </tr>
 <tr>
 <td><code class="notranslate">storage</code></td>
-<td>在本地保存 AI 配置、Pro 激活码（<code class="notranslate">chrome.storage.local</code>）；<code class="notranslate">chrome.storage.session</code> 保存当前浏览器会话的全站抓取结果/进度与最后目标标签页；重启浏览器/重载扩展后清空。另在 session 存 <code class="notranslate">geolens.aiModel.v1</code>（当前选用的模型 ID，仅模型名）与 <code class="notranslate">geolens.siteAiOutputMode.v1</code>（全站批量输出模式 fast/full）两项偏好；批量心跳 <code class="notranslate">currentStartedAt/heartbeatAt</code> 属于会话抓取进度字段，仅用于等待秒数/防误报。以上均不发送、不导出、不写磁盘；未激活页的微信/支付宝收款海报、客服微信号 <code class="notranslate">zjyyjr1216</code> 与客服微信二维码 <code class="notranslate">assets/service-wechat.jpg</code>（显示名 Kevin</td>
+<td>在本地保存 AI 配置、Pro 激活码（<code class="notranslate">chrome.storage.local</code>）；<code class="notranslate">chrome.storage.session</code> 保存当前浏览器会话的全站抓取结果/进度与最后目标标签页；重启浏览器/重载扩展后清空。另在 session 存 <code class="notranslate">geolens.aiModel.v1</code>（当前选用的模型 ID，仅模型名）与 <code class="notranslate">geolens.siteAiOutputMode.v1</code>（全站批量输出模式 fast/full）两项偏好；批量心跳 <code class="notranslate">currentStartedAt/heartbeatAt</code> 属于会话抓取进度字段，仅用于等待秒数/防误报。以上均不发送、不导出、不写磁盘；未激活页的微信/支付宝收款海报、客服微信号 <code class="notranslate">zjyyjr1216</code> 与客服微信二维码 <code class="notranslate">assets/service-wechat.jpg</code>（显示名 Kevin|技术支持）是随扩展打包的静态本地资源，展示不联网；付款在微信/支付宝内完成、不到达页探，插件不收集付款信息；“清除本机激活码”只删除 <code class="notranslate">geolens.license.v1</code>（本机 Pro 授权），不删除 AI 配置/扫描结果，离线激活码本身仍有效</td>
 </tr>
 <tr>
 <td><code class="notranslate">sidePanel</code></td>
@@ -127,7 +128,7 @@ footer a{color:inherit}
 </ul>
 <h2>第三方服务</h2>
 <p>本扩展不内置任何第三方 AI 服务商的账号。AI 功能的请求只会发送给你自行配置的服务商。请阅读你所选服务商的隐私政策和服务条款。页探与任何 AI 厂商不存在官方合作、认证或背书关系。</p>
-<p>Pro 全站扫描直接读取你填写的目标网站；不会把站点内容发送给页探。Pro 内每页 AI 深度分析只有在你单独点击，或对已选/全部页面批量分析并确认费用提示后，才会把对应页的截断摘要发送给你配置的 AI 服务商。管理员发码工具 <code class="notranslate">scripts/license-admin.mjs</code> 与双击版 <code class="notranslate">license-tool/页探-发码工具.html</code> 都在本地离线运行；后者内嵌私钥、只应留在管理员本机，不得发给买家或上传。私钥 <code class="notranslate">scripts/.license-private.jwk</code> 不应上传或打包，扩展包内只包含公钥。</p>
+<p>Pro 全站扫描直接读取你填写的目标网站；不会把站点内容发送给页探。Pro 内每页 AI 深度分析只有在你单独点击，或对已选/全部页面批量分析并确认费用提示后，才会把对应页的截断摘要发送给你配置的 AI 服务商。Pro 激活码只保存在本机，不会上传到页探或第三方。</p>
 <h2>儿童与敏感数据</h2>
 <p>本扩展面向网站运营与内容团队，不面向儿童。请勿使用本扩展分析包含儿童个人信息、医疗隐私、支付凭据或其他受保护敏感信息的页面，除非你已获得相应授权并确认所选 AI 服务商适合处理该类数据。</p>
 <h2>变更与联系</h2>
