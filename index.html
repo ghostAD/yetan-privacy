@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>页探 · 隐私政策</title>
+<meta name="description" content="页探浏览器扩展的隐私政策。">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5ec;color:#1c2b23;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.8}
+.site-header{background:linear-gradient(135deg,#0c1d16,#1d3a27);color:#edf7e6;padding:26px 20px}
+.header-inner{max-width:860px;margin:0 auto;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:25px;letter-spacing:.02em}
+.tagline{color:#b9d99f;font-size:14px}
+main{max-width:860px;margin:28px auto;padding:0 20px}
+.card{background:#fffefa;border:1px solid #dfe7d8;border-radius:16px;padding:34px 40px;box-shadow:0 8px 30px rgba(20,40,30,.06)}
+h1{font-size:30px;line-height:1.35;margin:0 0 22px;letter-spacing:.01em}
+h2{font-size:21px;line-height:1.45;margin:36px 0 12px;padding-top:6px;border-top:1px solid #e5ecde}
+h3{font-size:17px;margin:24px 0 8px}
+p,li{text-wrap:pretty}
+p{margin:10px 0}
+ul,ol{padding-left:1.5em;margin:10px 0}
+li+li{margin-top:4px}
+a{color:#1e6a44;text-underline-offset:3px}
+strong{color:#17251e}
+code{background:#eef4e7;color:#26432e;border-radius:5px;padding:1px 5px;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:.88em;word-break:break-word}
+pre{background:#102218;color:#e9f5df;border-radius:10px;padding:14px 16px;overflow:auto}
+pre code{background:transparent;color:inherit;padding:0}
+blockquote{margin:16px 0;padding:2px 16px;border-left:3px solid #9cc454;background:#f6faef;color:#415446}
+markdown-accessiblity-table,table{display:block;width:100%;overflow-x:auto;border-collapse:collapse;margin:14px 0;font-size:14px}
+th,td{border:1px solid #d8e3d0;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f3f8ec;font-weight:650}
+footer{max-width:860px;margin:0 auto 32px;padding:0 20px;color:#64756a;font-size:13px}
+footer a{color:inherit}
+@media (max-width:640px){.card{padding:24px 18px;border-radius:12px}h1{font-size:25px}h2{font-size:19px}main{margin:18px auto}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner"><span class="brand">页探</span><span class="tagline">GEO 与 SEO 页面体检</span></div>
+</header>
+<main class="card">
+<h1>页探 · 隐私政策</h1>
+<p><strong>运营主体</strong>：页探个人开发者（独立开发者）<br>
+<strong>联系邮箱</strong>：<a href="mailto:527898116@qq.com">527898116@qq.com</a><br>
+<strong>生效日期</strong>：2026-12-23<br>
+<strong>政策版本</strong>：v0.2.0</p>
+<p>本政策适用于页探 Chrome / Edge 浏览器扩展。</p>
+<h2>概述</h2>
+<p>页探是一个本地优先的浏览器扩展，由个人开发者提供，没有自建后端服务器。扩展在你的浏览器本地处理体检结果、页面内容和 API 配置；只有你主动发起 AI 分析时，才会把必要的页面摘要发送给你自己配置的 AI 服务商。我们不会通过自建服务器收集、出售或共享你的个人数据，也不会将数据用于广告或信用评估。</p>
+<h2>我们处理哪些数据</h2>
+<h3>1. 你主动扫描的页面内容</h3>
+<p>当你点击“扫描当前页”时，插件在本机读取当前标签页的可见内容、标题、元数据、结构化数据、链接、以及同源可访问的 <code class="notranslate">/robots.txt</code>、<code class="notranslate">/llms.txt</code>、<code class="notranslate">/sitemap.xml</code> 和原始 HTML。首次扫描某个网站时，浏览器会先询问你是否允许页探读取和更改该网站的数据；拒绝后不会读取页面正文。这些数据仅用于在浏览器本地生成体检结果，默认不会发送到任何服务器。</p>
+<p>为了在工具栏弹窗/独立窗口/旧侧边栏显示“当前页面”，扩展会使用 <code class="notranslate">tabs</code> 权限读取当前标签页的标题和 URL，并判断页面是否为可扫描的 http/https 页面。它不会读取完整浏览历史列表。默认工具栏弹窗是本地静态的 <code class="notranslate">popup.html</code>（内嵌 <code class="notranslate">sidepanel.html?popup=1</code>，440×600 紧凑主题），不引入任何额外网络请求或数据收集；弹窗右上角 <code class="notranslate">↗</code> 仅打开同一扩展的独立窗口（用于常驻显示）。</p>
+<h3>2. 你主动填写的 AI 配置</h3>
+<p>你可以选择填写自己的 API Key、API 地址（Base URL），并在“获取模型”返回的可见列表中勾选一个或多个绑定模型（也可手动输入模型名），用于调用你选择的大模型服务。页探会根据 API 地址自动识别 OpenAI 兼容、Anthropic 或 Gemini 协议。这些配置保存在浏览器的 <code class="notranslate">chrome.storage.local</code> 中：</p>
+<ul>
+<li>不会同步到其他设备；</li>
+<li>不会写入日志；</li>
+<li>不会出现在 Markdown / JSON 导出报告中；</li>
+<li>API Key 输入框默认以密码形式遮罩显示。</li>
+</ul>
+<h3>3. 你主动发起的 AI 分析</h3>
+<p>只有在你点击“获取模型”、“开始 AI 深度分析”、逐页点击 Pro 的“AI 深度分析（会调用 AI）”，或确认“批量 AI 深度分析”的 token 费用提示后，插件才会向你配置的 AI 服务地址发送请求：</p>
+<ul>
+<li>点击“获取模型”时，只发送模型列表请求（携带你的 API Key 和协议要求的认证头），不发送任何页面内容；</li>
+<li>点击“开始 AI 深度分析”时，发送当前页的截断摘要（最多 8,000 字符的正文、标题、meta description、页面类型、最多 40 个小标题、JSON-LD 类型摘要和本地规则摘要），以及你在请求头中提供的 API Key。</li>
+<li>全站扫描本身不调用 AI。Pro 内逐页 AI 或批量 AI 会按页发送与单页 AI 相同的截断摘要（每页 1 次请求）；批量前会明确显示页数、token 费用与数据发送提示，要求你确认后才开始，已有成功 AI 的页面自动跳过。批量由 service worker 在后台顺序执行，关闭弹窗后继续；进度/结果（aiBatch：计数、当前 URL、成功/失败数；页面 AI 结果）写入 <code class="notranslate">chrome.storage.session['geolens.site.crawl.v1']</code>，不写磁盘/local/sync。 AI 批量分析概要是基于这些已生成 AI 结果的本地确定性汇总（不额外调用模型、不增加 token；失败页仅显示错误码与消息，不含 rawPreview/API 配置；报告 <code class="notranslate">aiSummary</code>/HTML 概要同样只含白名单字段）。 若某页 AI 输出因长度上限被截断（<code class="notranslate">finish_reason=length</code> 且 JSON 不完整），后台会自动用同一模型、同一模型服务商重发一次精简提示（只含同一页的截断摘要，不发送额外页面数据；仅截断时发生、可能增加 1 次 token 请求）；重试成功后只保留最终结果。</li>
+</ul>
+<p>请求直接由你的浏览器发往你配置的 AI 服务商，不经过页探的服务器。该服务商对数据的处理受其自身隐私政策约束。请不要分析包含你不希望发送给第三方的敏感信息的页面。AI 返回内容若解析失败，截断后的原始响应与 <code class="notranslate">finish_reason</code> 仅显示在当前侧边栏供你排查，不写入日志、本地存储或导出报告。</p>
+<p>“SEO × GEO 优化方案”在本地由体检证据生成；若当前页面已有成功的 AI 分析结果，只在本机合并其中的优先问题、改写建议、FAQ 与 SEO 建议（含建议 SEO 标题/meta、内容缺口与内链方向），不会额外发起请求，也不接入关键词、搜索量、排名或竞品数据。方案随报告导出时只包含页面证据与建议，不包含 API Key、Base URL 或模型配置。AI 的 SEO 补充建议是模型基于页面摘要生成的页面级建议，不代表真实搜索量或排名。</p>
+<h2>我们不收集什么</h2>
+<ul>
+<li>不收集账号信息、登录凭据或完整浏览历史（<code class="notranslate">tabs</code> 仅用于当前标签页的标题、URL 与上下文）；</li>
+<li>Pro 全站扫描仅在用户激活并主动点击“开始全站扫描”后读取同域整站（默认）或起始 URL 路径前缀内（可选）的页面；读取由后台 offscreen 文档用 <code class="notranslate">fetch</code> 请求服务端 HTML，<strong>不打开浏览器标签页</strong>；关闭浮动面板窗口后抓取继续，结果存 <code class="notranslate">chrome.storage.session</code>（当前浏览器会话有效，关闭浏览器或重载扩展后清空）；</li>
+<li>不做遥测、埋点、广告或使用分析；</li>
+<li>不读取 Cookie、密码、输入框内容或剪贴板；</li>
+<li>免费体检不在后台批量抓取；Pro 全站扫描仅在你激活并点击“开始全站扫描”后，按所选范围在后台 <code class="notranslate">fetch</code> 同域页面，不打开标签页、不自动访问其他标签页；</li>
+<li>不向任何自建服务器上传体检结果或 API Key。</li>
+</ul>
+<h2>权限说明</h2>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>权限</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">activeTab</code></td>
+<td>在你点击扩展图标时提供临时访问当前标签页的快速路径；不申请常驻全站 host 权限</td>
+</tr>
+<tr>
+<td><code class="notranslate">tabs</code></td>
+<td>读取当前标签页的标题和 URL，显示当前页面上下文；跟踪最后活跃的正常浏览器标签页，供浮动面板定位目标页；Pro 全站扫描<strong>不创建扫描标签页</strong>；不读取页面正文、不读取历史列表</td>
+</tr>
+<tr>
+<td><code class="notranslate">scripting</code></td>
+<td>在你主动点击“扫描当前页”并授予站点权限后注入页面抽取脚本；全站扫描不使用 <code class="notranslate">scripting</code> 注入（在后台 offscreen 解析原始 HTML）</td>
+</tr>
+<tr>
+<td><code class="notranslate">offscreen</code></td>
+<td>仅在你激活 Pro 并点击“开始全站扫描”后创建后台文档；用 <code class="notranslate">fetch</code> 读取同域页面服务端 HTML、DOMParser 解析并运行本地 20 条规则；不打开标签页、不执行页面 JS；关闭面板窗口后仍继续直到完成/停止</td>
+</tr>
+<tr>
+<td><code class="notranslate">storage</code></td>
+<td>在本地保存 AI 配置、Pro 激活码（<code class="notranslate">chrome.storage.local</code>）；<code class="notranslate">chrome.storage.session</code> 保存当前浏览器会话的全站抓取结果/进度与最后目标标签页；重启浏览器/重载扩展后清空。另在 session 存 <code class="notranslate">geolens.aiModel.v1</code>（当前选用的模型 ID，仅模型名）与 <code class="notranslate">geolens.siteAiOutputMode.v1</code>（全站批量输出模式 fast/full）两项偏好；批量心跳 <code class="notranslate">currentStartedAt/heartbeatAt</code> 属于会话抓取进度字段，仅用于等待秒数/防误报。以上均不发送、不导出、不写磁盘；未激活页的微信/支付宝收款海报、客服微信号 <code class="notranslate">zjyyjr1216</code> 与客服微信二维码 <code class="notranslate">assets/service-wechat.jpg</code>（显示名 Kevin</td>
+</tr>
+<tr>
+<td><code class="notranslate">sidePanel</code></td>
+<td>在浏览器侧边栏展示体检界面</td>
+</tr>
+<tr>
+<td>当前站点与 AI 服务端点（可选 host 权限）</td>
+<td>首次扫描某个站点、首次获取模型或发起 AI 请求时，按域名（origin）申请访问权限；拒绝后不会读取该站点或向该 AI 域名发起请求。授权后可在浏览器扩展设置中撤销</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h2>数据保留与删除</h2>
+<ul>
+<li>单页扫描结果与成功的 AI 结果按“标签页 + 当前 URL”缓存在当前面板内存，并镜像到 <code class="notranslate">chrome.storage.session['geolens.scanCache.v1']</code>（最多 12 条），用于切换标签页、关闭/重开默认工具栏弹窗或点 <code class="notranslate">↗</code> 打开独立窗口后恢复同一标签页的结果；仅缓存成功 AI（仅分析内容、generatedAt/model，不含 rawPreview、协议、API Key/Base URL）；关闭弹窗/独立窗口不会清空，但页面导航/重新加载（含弹窗关闭期间由后台清理）、关闭标签页、重新加载扩展或重启浏览器后会清空，不写入磁盘/local/sync 或云端；</li>
+<li>Pro 全站扫描的各页裁剪 snapshot/audit、逐页/批量生成的每页 AI 结果、抓取/批量进度与 <code class="notranslate">aiBatch</code> 状态保存在 <code class="notranslate">chrome.storage.session['geolens.site.crawl.v1']</code>（经 service worker 串行写入）；关闭弹窗/独立窗口/侧边栏不清空，抓取或批量 AI 继续；重新加载扩展、重启浏览器后清空；不写入磁盘/local/sync。目标标签页 <code class="notranslate">{id,windowId,title,url}</code> 仅存 <code class="notranslate">chrome.storage.session['geolens.targetTab.v1']</code>。Pro 激活码与激活时间仅保存在本机 <code class="notranslate">chrome.storage.local</code>（<code class="notranslate">geolens.license.v1</code>），不发送给页探或第三方；激活码内含买家备注/订单号（如管理员填写），请管理员勿写入敏感个人信息；</li>
+<li>导出的报告由你自行保存在本地；“体检结果/完整报告”与“AI 独立报告”均支持 HTML、Markdown 与 JSON 格式，均不包含 API Key、Base URL 或模型配置；AI 独立报告仅包含页面信息、本地评分参照与 AI 分析章节（含 SEO 补充建议）；HTML 报告为单文件离线文档（内联样式、无脚本、无外部资源请求，也不会自动上传），仅在浏览器本地打开或由你自行打印/导出 PDF；</li>
+<li>你可以在“设置”中点击“清除本地配置”删除 API Key、Base URL 和绑定模型列表；卸载扩展也会删除本地存储数据。</li>
+</ul>
+<h2>第三方服务</h2>
+<p>本扩展不内置任何第三方 AI 服务商的账号。AI 功能的请求只会发送给你自行配置的服务商。请阅读你所选服务商的隐私政策和服务条款。页探与任何 AI 厂商不存在官方合作、认证或背书关系。</p>
+<p>Pro 全站扫描直接读取你填写的目标网站；不会把站点内容发送给页探。Pro 内每页 AI 深度分析只有在你单独点击，或对已选/全部页面批量分析并确认费用提示后，才会把对应页的截断摘要发送给你配置的 AI 服务商。管理员发码工具 <code class="notranslate">scripts/license-admin.mjs</code> 与双击版 <code class="notranslate">license-tool/页探-发码工具.html</code> 都在本地离线运行；后者内嵌私钥、只应留在管理员本机，不得发给买家或上传。私钥 <code class="notranslate">scripts/.license-private.jwk</code> 不应上传或打包，扩展包内只包含公钥。</p>
+<h2>儿童与敏感数据</h2>
+<p>本扩展面向网站运营与内容团队，不面向儿童。请勿使用本扩展分析包含儿童个人信息、医疗隐私、支付凭据或其他受保护敏感信息的页面，除非你已获得相应授权并确认所选 AI 服务商适合处理该类数据。</p>
+<h2>变更与联系</h2>
+<p>如果你对本政策有疑问，或希望了解、更正或删除相关信息，请通过上面的联系邮箱联系我们。</p>
+<p>如果本政策发生变更，我们会更新版本和生效日期，并在扩展更新或商店页面中提示重大变更。</p>
+<p><strong>免责声明</strong>：页探提供的“页面 GEO 可读性评分”是本地规则得出的页面准备度指标，不代表 AI 推荐率，也不保证被任何 AI 产品收录、引用或推荐。AI 生成内容可能不准确，请核对后使用。</p>
+</main>
+<footer>页探浏览器扩展隐私政策 · 本页可直接公开访问，无需登录。</footer>
+</body>
+</html>
